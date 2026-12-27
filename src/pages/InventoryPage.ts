@@ -16,7 +16,7 @@ export class InventoryPage {
   readonly menuLogout: Locator;
   readonly menuReset: Locator;
   readonly footer: Locator;
-  readonly twitterLink: Locator;
+  readonly xLink: Locator;
   readonly facebookLink: Locator;
   readonly linkedInLink: Locator;
 
@@ -34,7 +34,7 @@ export class InventoryPage {
     this.menuLogout = page.locator('[data-test="logout-sidebar-link"]');
     this.menuReset = page.locator('[data-test="reset-sidebar-link"]');
     this.footer = page.locator('[data-test="footer"]');
-    this.twitterLink = page.locator('[data-test="social-twitter"]');
+    this.xLink = page.locator('[data-test="social-x"]');
     this.facebookLink = page.locator('[data-test="social-facebook"]');
     this.linkedInLink = page.locator('[data-test="social-linkedin"]');
   }
@@ -93,7 +93,8 @@ export class InventoryPage {
 
   async expectOnInventoryPage(): Promise<void> {
     await expect(this.page).toHaveURL(/.*inventory\.html/);
-    await expect(this.pageTitle).toHaveText('Products');
+    // performance_glitch_user demora cerca de 5 segundos a abrir a página.
+    await expect(this.pageTitle).toHaveText('Products', { timeout: 15_000 });
     await expect(this.inventoryList).toBeVisible();
   }
 
@@ -142,9 +143,9 @@ export class InventoryPage {
     await expect(this.footer).toBeVisible();
   }
 
-  async expectTwitterLinkVisible(): Promise<void> {
-    await expect(this.twitterLink).toBeVisible();
-    await expect(this.twitterLink).toHaveAttribute('href', 'https://twitter.com/saucelabs');
+  async expectXLinkVisible(): Promise<void> {
+    await expect(this.xLink).toBeVisible();
+    await expect(this.xLink).toHaveAttribute('href', 'https://x.com/saucelabs');
   }
 
   async expectFacebookLinkVisible(): Promise<void> {

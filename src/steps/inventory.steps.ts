@@ -166,8 +166,8 @@ Then('the footer should be visible', async function (this: CustomWorld) {
   await getInventoryPage(this).expectFooterVisible();
 });
 
-Then('the footer should display the Twitter link', async function (this: CustomWorld) {
-  await getInventoryPage(this).expectTwitterLinkVisible();
+Then('the footer should display the X link', async function (this: CustomWorld) {
+  await getInventoryPage(this).expectXLinkVisible();
 });
 
 Then('the footer should display the Facebook link', async function (this: CustomWorld) {
