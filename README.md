@@ -2,7 +2,7 @@
 
 BDD QA automation portfolio project using Cucumber, Playwright, TypeScript, GitHub Actions, and Jenkins.
 
-The project covers login, products, cart and checkout on [SauceDemo](https://www.saucedemo.com/) with 66 scenarios (73 runs, counting the example tables). It demonstrates Gherkin scenarios, step definitions, Page Object Model, reports, and CI/CD examples.
+The project covers login, products, cart and checkout on [SauceDemo](https://www.saucedemo.com/) with 69 scenarios (79 runs, counting the example tables). It demonstrates Gherkin scenarios, step definitions, Page Object Model, reports, and CI/CD examples.
 
 ## Technologies
 
@@ -31,8 +31,8 @@ Jenkinsfile      Jenkins pipeline example
 | Feature | Scenarios | What it covers |
 | --- | --- | --- |
 | Checkout | 19 | Required fields, totals and tax, cancelling, order confirmation |
-| Inventory | 19 | Sorting, cart badge, product links and menu |
-| Login | 14 | Valid, invalid and locked users, required fields, SQL injection and XSS input |
+| Inventory | 20 | Sorting, cart badge, product links and menu |
+| Login | 16 | Valid, invalid and locked users, required fields, protected pages, SQL injection and XSS input |
 | Cart | 8 | Cart items and state |
 | Product detail | 5 | Adding, removing and returning to the products page |
 | Special users | 1 | Error user cannot add every product |

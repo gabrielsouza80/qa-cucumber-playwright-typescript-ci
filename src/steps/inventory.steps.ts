@@ -67,6 +67,10 @@ When('I open the burger menu', async function (this: CustomWorld) {
   await getInventoryPage(this).openBurgerMenu();
 });
 
+When('I close the burger menu', async function (this: CustomWorld) {
+  await getInventoryPage(this).closeBurgerMenu();
+});
+
 When('I click logout in the burger menu', async function (this: CustomWorld) {
   await getInventoryPage(this).menuLogout.click();
 });
@@ -194,3 +198,9 @@ Then(
     await expect(this.page.locator('.bm-item', { hasText: text })).toBeVisible();
   }
 );
+
+Then('the burger menu should not be visible', async function (this: CustomWorld) {
+  if (!this.page) throw new Error('Page was not initialized.');
+  const { expect } = await import('@playwright/test');
+  await expect(this.page.locator('.bm-menu-wrap')).toHaveAttribute('aria-hidden', 'true');
+});

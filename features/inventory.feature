@@ -102,6 +102,11 @@ Feature: Inventory / Products page
     And the burger menu should contain "Logout"
     And the burger menu should contain "Reset App State"
 
+  Scenario: Burger menu can be closed
+    When I open the burger menu
+    And I close the burger menu
+    Then the burger menu should not be visible
+
   Scenario: Logout from burger menu returns to login page
     When I open the burger menu
     And I click logout in the burger menu

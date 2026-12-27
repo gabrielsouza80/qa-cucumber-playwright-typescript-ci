@@ -75,6 +75,10 @@ Feature: Login
     And the login page should display the login button
     And the login page should display the Swag Labs logo
 
+  Scenario: Login inputs do not show error styling before validation
+    Then the username input should not have an error style
+    And the password input should not have an error style
+
   Scenario: Password field masks typed characters
     When I type "secret_sauce" into the password field
     Then the password field type should be "password"
@@ -86,6 +90,18 @@ Feature: Login
     And I log out from the application
     And I press the browser back button
     Then I should be on the login page
+
+  Scenario Outline: Logged-out user cannot access protected pages directly
+    When I navigate directly to "<path>"
+    Then I should be on the login page
+    And I should see the login error message "Epic sadface: You can only access '<path>' when you are logged in."
+
+    Examples:
+      | path                   |
+      | /inventory.html        |
+      | /cart.html             |
+      | /checkout-step-one.html |
+      | /checkout-step-two.html |
 
   # ─── Security ─────────────────────────────────────────────────────────────
 

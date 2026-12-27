@@ -1,5 +1,6 @@
 import { Given, Then, When } from '@cucumber/cucumber';
 import { LoginPage } from '../pages/LoginPage';
+import { config } from '../support/config';
 import { CustomWorld } from '../support/world';
 
 function getLoginPage(world: CustomWorld): LoginPage {
@@ -50,6 +51,14 @@ When('I press the browser back button', async function (this: CustomWorld) {
   await this.page.goBack();
 });
 
+When(
+  'I navigate directly to {string}',
+  async function (this: CustomWorld, path: string) {
+    if (!this.page) throw new Error('Page was not initialized.');
+    await this.page.goto(`${config.baseUrl}${path.replace(/^\/+/, '')}`);
+  }
+);
+
 // ─── Then ─────────────────────────────────────────────────────────────────────
 
 Then('I should see the products page', async function (this: CustomWorld) {
@@ -76,6 +85,16 @@ Then('the username input should have an error style', async function (this: Cust
 Then('the password input should have an error style', async function (this: CustomWorld) {
   const page = getLoginPage(this);
   await page.expectInputHasErrorStyle(page.passwordInput);
+});
+
+Then('the username input should not have an error style', async function (this: CustomWorld) {
+  const page = getLoginPage(this);
+  await page.expectInputHasNoErrorStyle(page.usernameInput);
+});
+
+Then('the password input should not have an error style', async function (this: CustomWorld) {
+  const page = getLoginPage(this);
+  await page.expectInputHasNoErrorStyle(page.passwordInput);
 });
 
 Then('the login page should display the username field', async function (this: CustomWorld) {
