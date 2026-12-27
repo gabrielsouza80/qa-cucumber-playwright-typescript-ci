@@ -2,7 +2,7 @@
 
 BDD QA automation portfolio project using Cucumber, Playwright, TypeScript, GitHub Actions, and Jenkins.
 
-The project automates the login flow for [SauceDemo](https://www.saucedemo.com/) and is designed for a Junior QA Automation Tester portfolio. It keeps the structure simple while demonstrating Gherkin scenarios, step definitions, Page Object Model, reports, and CI/CD examples.
+The project covers login, products, cart and checkout on [SauceDemo](https://www.saucedemo.com/) with 66 scenarios (73 runs, counting the example tables). It demonstrates Gherkin scenarios, step definitions, Page Object Model, reports, and CI/CD examples.
 
 ## Technologies
 
@@ -17,37 +17,25 @@ The project automates the login flow for [SauceDemo](https://www.saucedemo.com/)
 ## Folder Structure
 
 ```text
-features/
-  login.feature
-
-src/
-  pages/
-    LoginPage.ts
-  steps/
-    login.steps.ts
-  support/
-    world.ts
-    hooks.ts
-
-reports/
-.github/
-  workflows/
-    tests.yml
-
-cucumber.js
-Jenkinsfile
-package.json
-tsconfig.json
-README.md
-.gitignore
+features/        Gherkin scenarios
+src/pages/       Page Objects
+src/steps/       step definitions
+src/support/     world and hooks
+scripts/         page coverage check
+.github/         GitHub Actions workflow
+Jenkinsfile      Jenkins pipeline example
 ```
 
 ## Test Scenarios
 
-- Login with valid credentials
-- Login with invalid credentials
-
-Valid login verifies that the user reaches the products page. Invalid login verifies that an error message is displayed.
+| Feature | Scenarios | What it covers |
+| --- | --- | --- |
+| Checkout | 19 | Required fields, totals and tax, cancelling, order confirmation |
+| Inventory | 19 | Sorting, cart badge, product links and menu |
+| Login | 14 | Valid, invalid and locked users, required fields, SQL injection and XSS input |
+| Cart | 8 | Cart items and state |
+| Product detail | 5 | Adding, removing and returning to the products page |
+| Special users | 1 | Error user cannot add every product |
 
 ## Installation
 
@@ -96,7 +84,3 @@ The workflow in `.github/workflows/tests.yml` runs on pushes and pull requests t
 ### Jenkins
 
 The `Jenkinsfile` provides an example Jenkins pipeline. It checks out the repository, installs dependencies, installs Playwright browsers, runs the test suite, and archives the `reports` folder.
-
-## Project Purpose
-
-This repository demonstrates a clean, maintainable BDD automation project for a Junior QA Automation Tester profile. The first implementation focuses only on the SauceDemo login flow so the project stays readable and easy to extend.
